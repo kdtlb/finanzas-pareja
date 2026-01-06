@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gastos Matias & Patty</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">💸</div>
+      <div>
+        <div class="title">Gastos Matias & Patty</div>
+        <div class="subtitle">Formulario directo · Sin login · Registro de préstamos y devoluciones</div>
+      </div>
+    </div>
+    <div class="pill" id="monthLabel">—</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Resumen (este mes)</h2>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpiLabel">Balance</div>
+          <div id="kpiBalance" class="kpiValue">—</div>
+          <div id="kpiBalanceHint" class="kpiHint">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiLabel">Matias pagó</div>
+          <div id="kpiYouPaid" class="kpiValue">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiLabel">Patty pagó</div>
+          <div id="kpiPartnerPaid" class="kpiValue">—</div>
+        </div>
+      </div>
+
+      <div class="chartWrap">
+        <canvas id="paidChart" height="140"></canvas>
+      </div>
+
+    <div class="navButtons" style="margin-top:12px">
+    <button id="btnPrevMonth" class="btn ghost">← Ant</button>
+    <button id="btnRefresh" class="btn ghost">Actualizar</button>
+    <button id="btnNextMonth" class="btn ghost">Sig →</button>
+    </div>
+
+    </section>
+
+    <section class="card">
+      <h2>Registrar movimiento</h2>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Fecha</span>
+          <input id="txDate" type="date" />
+        </label>
+
+        <label class="field">
+          <span>Tipo</span>
+          <select id="txType">
+            <option value="loan">Préstamo (uno paga por el otro)</option>
+            <option value="repayment">Devolución</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Pagó</span>
+          <select id="txPaidBy">
+            <option value="you">Matias</option>
+            <option value="partner">Patty</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Debe</span>
+          <select id="txOwes">
+            <option value="partner">Patty</option>
+            <option value="you">Matias</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Monto</span>
+          <input id="txAmount" type="number" min="0" step="0.01" placeholder="0.00" />
+        </label>
+
+        <label class="field">
+          <span>Descripción</span>
+          <input id="txDesc" type="text" placeholder="Cena, supermercado, taxi..." />
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="btnAddTx" class="btn">Guardar</button>
+        <div id="appMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row between wrap">
+        <h2 style="margin:0">Movimientos (este mes)</h2>
+        <button id="btnClearHint" class="btn ghost">Ayuda</button>
+      </div>
+
+      <div id="txList" class="list"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
